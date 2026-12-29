@@ -21,6 +21,11 @@ Read it first, then `README.md` and `docs/README.md`.
 
 ## Build and test
 
+A fresh machine (or cloud session): `tools/setup-dev.sh` installs every toolchain and tool below into
+`/opt/amiga` and the system (`--os314 ROM ADFDIR [PrismRTG.lha]` also installs AmigaOS 3.1.4 with
+RTG for Copperline and FS-UAE from your own ROM and disks); see `docs/DEVELOPMENT.md`. Those three
+files are the same in Quill, Ledger, Easel, Folio, Dispatch and Cornerstone: change them in all.
+
     sh tools/test.sh            # kit tests, icon sheet, Installer check, Jotter's tests and fit checks, Workbench icons
 
 Expected: `76 tests, 0 failed` (kit), `66 tests, 0 failed` (Jotter), langcheck clean, ribbonfit and
