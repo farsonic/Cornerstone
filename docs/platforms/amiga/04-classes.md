@@ -115,6 +115,9 @@ flags every class needs), `CS_CLASS_COMMON(T)` (the Setup, Cleanup, Show and Hid
 - **Draw inside `_mleft.._mright`, `_mtop.._mbottom`**; `_rp(obj)`, `_screen`, `_win`, `_window`,
   `_app` are valid between Setup and Cleanup.
 - **Size with `MUIM_AskMinMax`**: the superclass first, then add yours, from the font height.
+  Read `msg->MinMaxInfo` only after `DoSuperMethodA`: on MUI 3.8 it can be NULL before the call,
+  and writing through it then overwrites ExecBase at address 4 (Software Failure 8000 0004 and a
+  reboot loop). Zune fills it in first, so AROS doesn't show the bug. `CS_MINMAX` does it right.
 - **Events with an event handler node**, added in Setup and removed in Cleanup
   (`cs_theme_handler`/`cs_theme_cleanup` do both). Return `MUI_EventHandlerRC_Eat` only for events
   that are yours. A class that needs keys before others sets `ehn_Priority` (the ribbon: 1).

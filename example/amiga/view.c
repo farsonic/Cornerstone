@@ -309,8 +309,10 @@ static ULONG vdispatch(__reg("a0") struct IClass *cl, __reg("a2") Object *obj, _
     if (((struct opGet *)msg)->opg_AttrID == MUIA_View_Changed) { *((struct opGet *)msg)->opg_Storage = TRUE; return TRUE; }
     break;
   case MUIM_AskMinMax: {
-    struct MUI_MinMax *mm = ((struct MUIP_AskMinMax *)msg)->MinMaxInfo;
+    struct MUI_MinMax *mm;
     DoSuperMethodA(cl, obj, msg);
+    /* read only after the superclass: MUI 3.8 fills MinMaxInfo in there (Zune before) */
+    mm = ((struct MUIP_AskMinMax *)msg)->MinMaxInfo;
     mm->MinWidth += 80; mm->DefWidth += 400; mm->MaxWidth += MUI_MAXMAX;
     mm->MinHeight += 40; mm->DefHeight += 300; mm->MaxHeight += MUI_MAXMAX;
     return 0;
